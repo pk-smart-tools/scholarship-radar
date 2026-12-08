@@ -9,11 +9,15 @@ Scholarships, exchanges and internships for Pakistani students, matched to your 
 - Every date says how sure it is (Announced, Reported, Expected, Not open yet) and where it came from.
 - Every Monday a GitHub job opens each official page and flags pages that changed, so you know when to re-check a deadline.
 
+## Use it
+Open https://pk-smart-tools.github.io/scholarship-radar/ on any phone or laptop. It can be installed as an app: tap "Install app" (Android and laptops) or use Safari's Share › Add to Home Screen (iPhone).
+
 ## Files
 - `index.html`: the website
 - `opportunities.json`: the list of opportunities, with rules, documents and sources
 - `status.json`: written by the weekly robot
 - `.github/workflows/weekly-check.yml`: the weekly robot
+- `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`: make it installable as an app
 - `serve.ps1`: optional local web server (http://localhost:8770)
 - `MISTAKES.md`: what went wrong and how it was caught
 

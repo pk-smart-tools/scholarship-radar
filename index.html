@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scholarship Radar</title>
-<meta name="theme-color" content="#1f2a5c">
+<meta name="theme-color" content="#1b3a4b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Scholarships">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -46,6 +51,8 @@ header .wrap { padding-block: 28px 14px; border-bottom: 2px solid var(--ink); di
 h1 { font: 700 clamp(2rem, 5vw, 2.8rem)/1.05 var(--font-display); margin: 0; letter-spacing: -0.5px; }
 h1 mark { background: linear-gradient(transparent 58%, var(--highlight) 58%, var(--highlight) 92%, transparent 92%); color: inherit; padding: 0 2px; }
 .tag { margin: 0; color: var(--muted); max-width: 46ch; font-size: 0.98rem; }
+.headright { display: grid; gap: 10px; justify-items: start; }
+[hidden] { display: none !important; }
 main.wrap { padding-block: 18px 40px; display: grid; gap: 18px; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: start; }
 @media (max-width: 860px) { main.wrap { grid-template-columns: minmax(0, 1fr); } }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
@@ -104,7 +111,10 @@ footer p { max-width: 80ch; margin: 0 0 6px; }
       <p class="kicker">For Pakistani students · Checked every Monday</p>
       <h1>Scholarship <mark>Radar</mark></h1>
     </div>
-    <p class="tag">Scholarships, exchanges and internships matched to your profile, with the reason, the deadline and what to prepare.</p>
+    <div class="headright">
+      <p class="tag">Scholarships, exchanges and internships matched to your profile, with the reason, the deadline and what to prepare.</p>
+      <button id="installBtn" class="btn primary" type="button" hidden>Install app</button>
+    </div>
   </div>
 </header>
 
@@ -164,6 +174,7 @@ footer p { max-width: 80ch; margin: 0 0 6px; }
   <div class="wrap">
     <p><b>How sure are these dates?</b> Each item says where its date comes from: <b>Announced</b> (official announcement or major news), <b>Reported</b> (one news site or blog, needs checking), <b>Expected</b> (based on previous years), or <b>Not open yet</b>. Always confirm on the official link before applying.</p>
     <p><b>The robot:</b> every Monday a GitHub job opens each official page, records whether it loads, and flags pages that changed since last week, so you know when to check a deadline again. Some sites block robots; those say "check it yourself".</p>
+    <p><b>Install as an app:</b> on Android or a laptop, tap "Install app" at the top, or open the browser menu and choose "Add to Home screen" or "Install". On iPhone, tap the Share button in Safari and choose "Add to Home Screen".</p>
     <p id="dataDate"></p>
   </div>
 </footer>
@@ -248,7 +259,7 @@ function robotLine(item) {
   const when = robot.checkedAt ? new Date(robot.checkedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
   if (!s.ok) return `<p class="robot warn">Robot could not open the official page on ${when}. The link may have moved.</p>`;
   if (s.changed) return `<p class="robot warn">Official page changed since last week (checked ${when}). Check the deadline again.</p>`;
-  return `<p class="robot">Robot opened the official page on ${when}. No change since last week.</p>`;
+  return `<p class="robot">Robot opened the official page on ${when}.</p>`;
 }
 
 function render() {
@@ -297,6 +308,16 @@ document.getElementById("profile").addEventListener("input", render);
 document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
   filter = c.dataset.f; document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c)); render();
 }));
+
+// ---- Install as an app ------------------------------------------------
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; installBtn.hidden = false; });
+installBtn.addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; installBtn.hidden = true;
+});
+window.addEventListener("appinstalled", () => { installBtn.hidden = true; });
 
 (async function init() {
   loadProfile();

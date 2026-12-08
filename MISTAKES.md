@@ -19,6 +19,11 @@ Built with Claude Code on 8 December 2026.
 - **What happened:** Türkiye Bursları (74 days left) appeared below internships with no deadline, because "check one thing" items were sorted after "can apply" items.
 - **Fix:** Everything you can apply for is now sorted together by deadline.
 
+## 5. The robot claimed "no change since last week" on its very first run
+- **What happened:** After the first weekly check, every card said "No change since last week", but there was no last week to compare with.
+- **How it was caught:** Reading the live site right after the first run.
+- **Fix:** Cards now just say when the robot opened the page, and only warn when it actually detects a change.
+
 ## Known limits
 - The list is hand-checked, not scraped. New opportunities are added by updating opportunities.json.
 - The robot detects that an official page changed, not what changed. A human still reads the new deadline.
