@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholarship Radar</title>
+<meta name="theme-color" content="#1f2a5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: a university notice board. Plain page, serif masthead with a highlighter mark and a ruled line;
+   profile on the left, matched opportunities on the right; stacks on phones */
+:root {
+  --bg: #f4f6f6;
+  --surface: #ffffff;
+  --ink: #16262e;
+  --muted: #56666e;
+  --line: #d7dee1;
+  --brand: #1b3a4b;
+  --brand-ink: #ffffff;
+  --accent: #b88a00;
+  --highlight: #ffe27a;
+  --ok: #1f8a5b;
+  --maybe: #b7791f;
+  --no: #98a4aa;
+  --urgent: #c0392b;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1a1f; --surface: #172429; --ink: #e6eef0; --muted: #9fb1b8; --line: #2a3b42;
+    --brand: #6fb3cf; --brand-ink: #0f1a1f; --highlight: #8a6d00; --no: #5f7078; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1a1f; --surface: #172429; --ink: #e6eef0; --muted: #9fb1b8; --line: #2a3b42;
+  --brand: #6fb3cf; --brand-ink: #0f1a1f; --highlight: #8a6d00; --no: #5f7078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font-body); }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header .wrap { padding-block: 28px 14px; border-bottom: 2px solid var(--ink); display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: end; justify-content: space-between; }
+.kicker { margin: 0 0 6px; font-size: 0.78rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(2rem, 5vw, 2.8rem)/1.05 var(--font-display); margin: 0; letter-spacing: -0.5px; }
+h1 mark { background: linear-gradient(transparent 58%, var(--highlight) 58%, var(--highlight) 92%, transparent 92%); color: inherit; padding: 0 2px; }
+.tag { margin: 0; color: var(--muted); max-width: 46ch; font-size: 0.98rem; }
+main.wrap { padding-block: 18px 40px; display: grid; gap: 18px; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: start; }
+@media (max-width: 860px) { main.wrap { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.panel h2 { font: 700 0.78rem/1.3 var(--font-body); margin: 0 0 12px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); }
+aside.panel { position: sticky; top: 12px; }
+@media (max-width: 860px) { aside.panel { position: static; } }
+form { display: grid; gap: 12px; }
+label { display: grid; gap: 4px; font-size: 0.88rem; color: var(--muted); }
+select, input[type=number] { font: 15px var(--font-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.check { display: flex; gap: 8px; align-items: center; color: var(--ink); }
+.privacy { font-size: 0.8rem; color: var(--muted); margin: 4px 0 0; }
+.summary { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; margin-bottom: 12px; }
+.summary .big { font: 700 1.4rem var(--font-display); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.chip { font: 500 0.85rem var(--font-body); border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.list { display: grid; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px; min-width: 0; }
+.card.no { opacity: 0.75; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; }
+.card h3 { font: 600 1.05rem/1.3 var(--font-display); margin: 0; text-wrap: balance; }
+.meta { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
+.due { text-align: right; font-variant-numeric: tabular-nums; }
+.due .days { font: 700 1.25rem var(--font-display); }
+.due.urgent .days { color: var(--urgent); }
+.due small { display: block; color: var(--muted); font-size: 0.78rem; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 6px; }
+.pill { font-size: 0.76rem; font-weight: 600; border-radius: 999px; padding: 2px 9px; border: 1px solid var(--line); color: var(--muted); }
+.pill.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+.pill.maybe { background: var(--maybe); color: #fff; border-color: var(--maybe); }
+.pill.no { background: var(--no); color: #fff; border-color: var(--no); }
+.reasons { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; }
+.reasons li { margin-bottom: 2px; }
+.note { font-size: 0.86rem; color: var(--muted); margin: 6px 0 0; }
+details { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+.docs { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; }
+.docs label { display: flex; gap: 8px; align-items: center; color: var(--ink); font-size: 0.9rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.btn { font: 600 0.86rem var(--font-body); text-decoration: none; border-radius: 8px; padding: 7px 12px; border: 1px solid var(--brand); color: var(--brand); background: transparent; cursor: pointer; }
+:root[data-theme="dark"] .btn { color: var(--ink); border-color: var(--line); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: var(--ink); border-color: var(--line); } }
+.btn.primary { background: var(--brand); color: var(--brand-ink); }
+.robot { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+.robot.warn { color: var(--maybe); font-weight: 600; }
+footer .wrap { padding-block: 0 32px; font-size: 0.85rem; color: var(--muted); }
+footer p { max-width: 80ch; margin: 0 0 6px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <p class="kicker">For Pakistani students · Checked every Monday</p>
+      <h1>Scholarship <mark>Radar</mark></h1>
+    </div>
+    <p class="tag">Scholarships, exchanges and internships matched to your profile, with the reason, the deadline and what to prepare.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <aside class="panel" aria-labelledby="profileTitle">
+    <h2 id="profileTitle">Your profile</h2>
+    <form id="profile">
+      <label for="level">Where are you now?
+        <select id="level">
+          <option value="undergrad">Studying a bachelor's degree</option>
+          <option value="bachelor_grad">Finished bachelor's</option>
+          <option value="master_student" selected>Studying a master's / MBA</option>
+          <option value="master_grad">Finished master's</option>
+        </select>
+      </label>
+      <label for="field">Your field
+        <select id="field">
+          <option value="business" selected>Business, finance, management</option>
+          <option value="stem">Science, engineering, computing</option>
+          <option value="social">Social sciences, policy, economics</option>
+          <option value="arts">Arts and humanities</option>
+        </select>
+      </label>
+      <label for="cgpa">CGPA (out of 4)
+        <input id="cgpa" type="number" min="0" max="4" step="0.01" value="3.5">
+      </label>
+      <label for="age">Age
+        <input id="age" type="number" min="15" max="60" step="1" placeholder="e.g. 24">
+      </label>
+      <label for="work">Years of full time work experience
+        <input id="work" type="number" min="0" max="40" step="0.5" value="0">
+      </label>
+      <label for="sems">Semesters completed in current degree
+        <input id="sems" type="number" min="0" max="12" step="1" value="1">
+      </label>
+      <label class="check" for="nust"><input id="nust" type="checkbox" checked> I study at NUST</label>
+    </form>
+    <p class="privacy">Your answers stay on this device only. Nothing is sent anywhere.</p>
+  </aside>
+
+  <section aria-labelledby="resultsTitle">
+    <div class="summary">
+      <span class="big" id="countOk"></span><span id="countText">Loading…</span>
+    </div>
+    <div class="filters" role="group" aria-label="Filter">
+      <button class="chip" type="button" data-f="eligible" aria-pressed="true">Can apply</button>
+      <button class="chip" type="button" data-f="all" aria-pressed="false">Show all</button>
+      <button class="chip" type="button" data-f="scholarship" aria-pressed="false">Scholarships</button>
+      <button class="chip" type="button" data-f="internship" aria-pressed="false">Internships</button>
+    </div>
+    <h2 id="resultsTitle" hidden>Opportunities</h2>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>How sure are these dates?</b> Each item says where its date comes from: <b>Announced</b> (official announcement or major news), <b>Reported</b> (one news site or blog, needs checking), <b>Expected</b> (based on previous years), or <b>Not open yet</b>. Always confirm on the official link before applying.</p>
+    <p><b>The robot:</b> every Monday a GitHub job opens each official page, records whether it loads, and flags pages that changed since last week, so you know when to check a deadline again. Some sites block robots; those say "check it yourself".</p>
+    <p id="dataDate"></p>
+  </div>
+</footer>
+
+<script>
+const LEVEL_NAMES = { undergrad: "bachelor's students", bachelor_grad: "bachelor's graduates", master_student: "master's students", master_grad: "master's graduates" };
+const STATUS = {
+  announced: { label: "Announced", cls: "ok" },
+  reported:  { label: "Reported, verify", cls: "maybe" },
+  expected:  { label: "Expected date", cls: "maybe" },
+  "not-open":{ label: "Not open yet", cls: "" },
+  rolling:   { label: "Rolling", cls: "" },
+  varies:    { label: "Date varies", cls: "" }
+};
+const TYPE_NAMES = { scholarship: "Scholarship", exchange: "Exchange", internship: "Internship", "financial-aid": "Financial aid" };
+const DAY = 86400000;
+let data = null, robot = null, filter = "eligible";
+
+function store(key, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(key)); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; } }
+
+function readProfile() {
+  const num = id => { const v = document.getElementById(id).value; return v === "" ? null : +v; };
+  return { level: level.value, field: field.value, cgpa: num("cgpa"), age: num("age"), work: num("work"), sems: num("sems"), nust: nust.checked };
+}
+function loadProfile() {
+  const p = store("radar-profile"); if (!p) return;
+  for (const k of ["level", "field", "cgpa", "age", "work", "sems"]) if (p[k] != null) document.getElementById(k).value = p[k];
+  nust.checked = !!p.nust;
+}
+
+// Returns { result: "ok" | "maybe" | "no", reasons: [] }
+function match(item, p) {
+  const r = item.rules || {}, no = [], check = [], yes = [];
+  if (r.mustBe && !r.mustBe.includes(p.level)) no.push("Only for " + r.mustBe.map(l => LEVEL_NAMES[l]).join(", ") + ".");
+  else if (r.mustBe) yes.push("Open to " + LEVEL_NAMES[p.level] + ".");
+  if (r.fields && !r.fields.includes("any") && !r.fields.includes(p.field)) no.push("Not for your field.");
+  if (r.fields && r.fields.includes("stem") && r.fields.length === 1 && p.field === "stem") yes.push("Matches your field.");
+  if (r.minCgpa != null) { if (p.cgpa == null) check.push(`Needs CGPA ${r.minCgpa}+. Add your CGPA.`); else if (p.cgpa < r.minCgpa) no.push(`Needs CGPA ${r.minCgpa}+, yours is ${p.cgpa}.`); else yes.push(`Your CGPA ${p.cgpa} meets the ${r.minCgpa} minimum.`); }
+  if (r.minAge != null || r.maxAge != null) {
+    if (p.age == null) check.push(`Age limit ${r.minAge ?? "?"} to ${r.maxAge ?? "?"}. Add your age.`);
+    else if ((r.minAge != null && p.age < r.minAge) || (r.maxAge != null && p.age > r.maxAge)) no.push(`Age must be ${r.minAge} to ${r.maxAge}.`);
+  }
+  if (r.maxAgeByTarget) {
+    // The degree you would apply for next: undergrads apply for bachelor's, master's graduates for PhD, others for master's
+    const target = p.level === "undergrad" ? "bachelor" : p.level === "master_grad" ? "phd" : "master";
+    const name = { bachelor: "bachelor's", master: "master's", phd: "PhD" }[target];
+    const lim = r.maxAgeByTarget[target];
+    if (lim) { if (p.age == null) check.push(`For ${name} you must be under ${lim}. Add your age.`); else if (p.age >= lim) no.push(`For ${name} you must be under ${lim}, you are ${p.age}.`); else yes.push(`Your age is under the ${name} limit of ${lim}.`); }
+  }
+  if (r.minWorkYears) { if ((p.work || 0) < r.minWorkYears) no.push(`Needs ${r.minWorkYears}+ years of work experience, you have ${p.work || 0}.`); else yes.push("Your work experience is enough."); }
+  if (r.minSemesters && p.level === "undergrad") { if (p.sems == null) check.push(`Needs ${r.minSemesters}+ semesters completed.`); else if (p.sems < r.minSemesters) no.push(`Needs ${r.minSemesters}+ semesters completed, you have ${p.sems}.`); }
+  if (r.nustOnly && !p.nust) no.push("Only for NUST students.");
+  const result = no.length ? "no" : check.length ? "maybe" : "ok";
+  return { result, reasons: no.length ? no : check.concat(yes) };
+}
+
+function daysLeft(d) {
+  if (!d) return null;
+  const today = new Date(new Date().toDateString());
+  return Math.round((new Date(d + "T00:00:00") - today) / DAY);
+}
+function fmtDate(d) { return new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); }
+
+function icsFor(item) {
+  const d = item.deadline.replace(/-/g, "");
+  const next = new Date(new Date(item.deadline + "T00:00:00").getTime() + DAY).toISOString().slice(0, 10).replace(/-/g, "");
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Scholarship Radar//EN", "BEGIN:VEVENT",
+    "UID:" + item.id + "@scholarship-radar", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
+    "DTSTART;VALUE=DATE:" + d, "DTEND;VALUE=DATE:" + next,
+    "SUMMARY:Deadline: " + item.title.replace(/[,;]/g, " "), "DESCRIPTION:Confirm on " + item.officialUrl,
+    "BEGIN:VALARM", "TRIGGER:-P7D", "ACTION:DISPLAY", "DESCRIPTION:One week left", "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"];
+  const blob = new Blob([lines.join("\r\n")], { type: "text/calendar" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = item.id + "-deadline.ics";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function robotLine(item) {
+  if (!item.robotCheck) return `<p class="robot">This site blocks robots, so it is not checked automatically. Open the official link yourself.</p>`;
+  const s = robot && robot.results && robot.results[item.id];
+  if (!s) return `<p class="robot">Not checked by the robot yet.</p>`;
+  const when = robot.checkedAt ? new Date(robot.checkedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
+  if (!s.ok) return `<p class="robot warn">Robot could not open the official page on ${when}. The link may have moved.</p>`;
+  if (s.changed) return `<p class="robot warn">Official page changed since last week (checked ${when}). Check the deadline again.</p>`;
+  return `<p class="robot">Robot opened the official page on ${when}. No change since last week.</p>`;
+}
+
+function render() {
+  const p = readProfile(); store("radar-profile", p);
+  const done = store("radar-docs") || {};
+  const rows = data.items.map(it => ({ it, m: match(it, p), left: daysLeft(it.deadline) }))
+    .filter(r => r.left == null || r.left >= 0);
+  const okCount = rows.filter(r => r.m.result !== "no").length;
+  countOk.textContent = okCount;
+  countText.textContent = ` of ${rows.length} open opportunities you can apply for` ;
+  // Eligible and "check one thing" items are sorted together by deadline, so nothing urgent hides below undated ones
+  const rank = { ok: 0, maybe: 0, no: 2 };
+  rows.sort((a, b) => rank[a.m.result] - rank[b.m.result] || (a.left ?? 9999) - (b.left ?? 9999));
+  const shown = rows.filter(r => filter === "all" ? true : filter === "eligible" ? r.m.result !== "no"
+    : filter === "internship" ? r.it.type === "internship" : r.it.type !== "internship");
+  list.innerHTML = shown.map(({ it, m, left }) => {
+    const st = STATUS[it.status] || { label: it.status, cls: "" };
+    const elig = m.result === "ok" ? ["ok", "You can apply"] : m.result === "maybe" ? ["maybe", "Check one thing"] : ["no", "Not eligible"];
+    const due = it.deadline
+      ? `<div class="due ${left <= 14 ? "urgent" : ""}"><span class="days">${left === 0 ? "Today" : left + " days"}</span><small>Deadline ${fmtDate(it.deadline)}</small></div>`
+      : `<div class="due"><span class="days">No date</span><small>${st.label}</small></div>`;
+    const docs = it.documents.map((d, i) => { const k = it.id + ":" + i; return `<li><label><input type="checkbox" data-doc="${k}" ${done[k] ? "checked" : ""}> ${d}</label></li>`; }).join("");
+    const doneN = it.documents.filter((d, i) => done[it.id + ":" + i]).length;
+    return `<article class="card ${m.result}">
+      <div class="top"><div><h3>${it.title}</h3><div class="meta">${it.provider} · ${it.country} · ${it.studyLevel}</div></div>${due}</div>
+      <div class="pills"><span class="pill ${elig[0]}">${elig[1]}</span><span class="pill ${st.cls}">${st.label}</span><span class="pill">${TYPE_NAMES[it.type] || it.type}</span><span class="pill">${it.funding}</span></div>
+      <ul class="reasons">${m.reasons.map(x => `<li>${x}</li>`).join("")}</ul>
+      <p class="note">${it.statusNote}${it.opens ? " Expected to open " + fmtDate(it.opens) + "." : ""}</p>
+      <details><summary>Your checklist (${doneN}/${it.documents.length} ready)</summary><ul class="docs">${docs}</ul></details>
+      <div class="actions">
+        <a class="btn primary" href="${it.officialUrl}" target="_blank" rel="noopener">Official page</a>
+        <a class="btn" href="${it.sourceUrl}" target="_blank" rel="noopener">Where the date came from</a>
+        ${it.deadline ? `<button class="btn" type="button" data-ics="${it.id}">Add deadline to calendar</button>` : ""}
+      </div>
+      ${robotLine(it)}
+    </article>`;
+  }).join("") || `<p class="note">Nothing matches this filter. Try "Show all".</p>`;
+}
+
+list.addEventListener("change", e => {
+  const k = e.target.dataset.doc; if (!k) return;
+  const done = store("radar-docs") || {}; done[k] = e.target.checked; store("radar-docs", done); render();
+});
+list.addEventListener("click", e => { const id = e.target.dataset.ics; if (id) icsFor(data.items.find(i => i.id === id)); });
+document.getElementById("profile").addEventListener("input", render);
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  filter = c.dataset.f; document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c)); render();
+}));
+
+(async function init() {
+  loadProfile();
+  try {
+    data = await (await fetch("opportunities.json", { cache: "no-store" })).json();
+    try { robot = await (await fetch("status.json", { cache: "no-store" })).json(); } catch (e) { robot = null; }
+    dataDate.textContent = "List last updated " + fmtDate(data.updated) + ".";
+    render();
+  } catch (e) {
+    countText.textContent = "Could not load the list. Check your internet connection and reload.";
+  }
+})();
+</script>
+</body>
+</html>
