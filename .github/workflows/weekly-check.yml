@@ -1,0 +1,45 @@
+name: Weekly check of official pages
+
+# Every Monday, open each official page in opportunities.json, record whether it loads,
+# and flag pages whose content changed since last week. Results go to status.json,
+# which the website reads to show "checked" or "re-check the deadline".
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every official page
+        run: |
+          prev='{}'
+          if [ -f status.json ]; then prev=$(cat status.json); fi
+          results='{}'
+          for row in $(jq -r '.items[] | select(.robotCheck == true) | @base64' opportunities.json); do
+            id=$(echo "$row" | base64 -d | jq -r '.id')
+            url=$(echo "$row" | base64 -d | jq -r '.officialUrl')
+            code=$(curl -sL -o page.html -w '%{http_code}' --max-time 30 "$url" || echo 000)
+            if [ "$code" -ge 200 ] && [ "$code" -lt 400 ]; then ok=true; else ok=false; fi
+            # Hash only the visible text, so changing ads or timestamps matter less
+            hash=$(sed -e 's/<[^>]*>//g' page.html | tr -s '[:space:]' ' ' | sha256sum | cut -c1-16)
+            old=$(echo "$prev" | jq -r --arg id "$id" '.results[$id].hash // ""')
+            if [ -n "$old" ] && [ "$old" != "$hash" ] && [ "$ok" = true ]; then changed=true; else changed=false; fi
+            results=$(echo "$results" | jq --arg id "$id" --arg code "$code" --arg hash "$hash" --argjson ok "$ok" --argjson changed "$changed" \
+              '. + {($id): {ok: $ok, code: ($code|tonumber), hash: $hash, changed: $changed}}')
+          done
+          jq -n --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --argjson r "$results" '{checkedAt: $at, results: $r}' > status.json
+          rm -f page.html
+          cat status.json
+      - name: Save results
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add status.json
+          git diff --cached --quiet || git commit -m "Weekly check of official pages"
+          git push
