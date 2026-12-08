@@ -1,0 +1,83 @@
+{
+  "checkedAt": "2026-12-08T03:11:44Z",
+  "results": {
+    "hec-ug-exchange": {
+      "ok": true,
+      "code": 200,
+      "hash": "c2b8dac304e6d9ef",
+      "changed": false
+    },
+    "doha-institute": {
+      "ok": true,
+      "code": 200,
+      "hash": "2f4f735b6e76c882",
+      "changed": false
+    },
+    "stipendium-hungaricum": {
+      "ok": true,
+      "code": 200,
+      "hash": "9cc8cfabd638890d",
+      "changed": false
+    },
+    "csc-china": {
+      "ok": true,
+      "code": 200,
+      "hash": "c2b8dac304e6d9ef",
+      "changed": false
+    },
+    "turkiye-burslari": {
+      "ok": true,
+      "code": 200,
+      "hash": "0a2ba4134a4bb156",
+      "changed": false
+    },
+    "erasmus-mundus": {
+      "ok": true,
+      "code": 200,
+      "hash": "db2c419c38512a00",
+      "changed": false
+    },
+    "kaust": {
+      "ok": true,
+      "code": 200,
+      "hash": "ecf8234c8a9ebe8e",
+      "changed": false
+    },
+    "swiss-excellence": {
+      "ok": true,
+      "code": 200,
+      "hash": "35caa33afed195bf",
+      "changed": false
+    },
+    "daad-helmut-schmidt": {
+      "ok": true,
+      "code": 200,
+      "hash": "3f8ff0a9d32aa18b",
+      "changed": false
+    },
+    "unilever": {
+      "ok": true,
+      "code": 200,
+      "hash": "1b07f0779c859c2c",
+      "changed": false
+    },
+    "pg": {
+      "ok": true,
+      "code": 200,
+      "hash": "4c2819ed704d6edc",
+      "changed": false
+    },
+    "engro": {
+      "ok": true,
+      "code": 200,
+      "hash": "5108af2eabd43d54",
+      "changed": false
+    },
+    "nust-aid": {
+      "ok": true,
+      "code": 200,
+      "hash": "f17cb54c5b71b8b8",
+      "changed": false
+    }
+  }
+}
