@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T03:11:44Z",
+  "checkedAt": "2026-12-14T05:37:44Z",
   "results": {
     "hec-ug-exchange": {
       "ok": true,
@@ -16,8 +16,8 @@
     "stipendium-hungaricum": {
       "ok": true,
       "code": 200,
-      "hash": "9cc8cfabd638890d",
-      "changed": false
+      "hash": "395135d043d7088b",
+      "changed": true
     },
     "csc-china": {
       "ok": true,
@@ -34,38 +34,38 @@
     "erasmus-mundus": {
       "ok": true,
       "code": 200,
-      "hash": "db2c419c38512a00",
-      "changed": false
+      "hash": "50b6f9e30ae67cf7",
+      "changed": true
     },
     "kaust": {
       "ok": true,
       "code": 200,
-      "hash": "ecf8234c8a9ebe8e",
-      "changed": false
+      "hash": "20e53406de588425",
+      "changed": true
     },
     "swiss-excellence": {
       "ok": true,
       "code": 200,
-      "hash": "35caa33afed195bf",
-      "changed": false
+      "hash": "d974f1f660300bb8",
+      "changed": true
     },
     "daad-helmut-schmidt": {
       "ok": true,
       "code": 200,
-      "hash": "3f8ff0a9d32aa18b",
-      "changed": false
+      "hash": "34623b003370a129",
+      "changed": true
     },
     "unilever": {
       "ok": true,
       "code": 200,
-      "hash": "1b07f0779c859c2c",
-      "changed": false
+      "hash": "0d78d31f5765f4ce",
+      "changed": true
     },
     "pg": {
       "ok": true,
       "code": 200,
-      "hash": "4c2819ed704d6edc",
-      "changed": false
+      "hash": "1441a2fc828dd43e",
+      "changed": true
     },
     "engro": {
       "ok": true,
@@ -76,8 +76,8 @@
     "nust-aid": {
       "ok": true,
       "code": 200,
-      "hash": "f17cb54c5b71b8b8",
-      "changed": false
+      "hash": "3401328e711be627",
+      "changed": true
     }
   }
 }
